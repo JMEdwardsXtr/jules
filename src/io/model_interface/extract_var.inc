@@ -3560,6 +3560,62 @@ CASE ( 'bl_height' )
 CASE ( 'level_separation' )
   cube = cube_from_array( jules_vars%dzl )
 
+CASE ( 'snow_mass_grnd_surft' )
+  cube_land = cube_from_array(sf_diag%snow_mass_grnd_surft)
+  cube = map_from_land(cube_land)
+
+CASE ( 'snow_frzmass_grnd_surft' )
+  cube_land = cube_from_array(sf_diag%snow_frzmass_grnd_surft)
+  cube = map_from_land(cube_land)
+
+CASE ( 'snow_liqmass_grnd_surft' )
+  cube_land = cube_from_array(sf_diag%snow_liqmass_grnd_surft)
+  cube = map_from_land(cube_land)
+
+CASE ( 'snow_enthl_grnd_surft' )
+  cube_land = cube_from_array(sf_diag%snow_enthl_grnd_surft)
+  cube = map_from_land(cube_land)
+
+CASE ( 'snow_sa_grnd_surft' )
+  cube_land = cube_from_array(sf_diag%snow_sa_grnd_surft)
+  cube = map_from_land(cube_land)
+
+CASE ( 'snow_mass_lyr_surft' )
+  cube_land = cube_from_array(sf_diag%snow_mass_lyr_surft)
+  cube = map_from_land(cube_land)
+
+CASE ( 'snow_frzmass_lyr_surft' )
+  cube_land = cube_from_array(sf_diag%snow_frzmass_lyr_surft)
+  cube = map_from_land(cube_land)
+
+CASE ( 'snow_liqmass_lyr_surft' )
+  cube_land = cube_from_array(sf_diag%snow_liqmass_lyr_surft)
+  cube = map_from_land(cube_land)
+
+CASE ( 'snow_enthl_lyr_surft' )
+  cube_land = cube_from_array(sf_diag%snow_enthl_lyr_surft)
+  cube = map_from_land(cube_land)
+
+CASE ( 'snow_sa_lyr_surft' )
+  cube_land = cube_from_array(sf_diag%snow_sa_lyr_surft)
+  cube = map_from_land(cube_land)
+
+CASE ( 'snow_thick_lyr_surft' )
+  cube_land = cube_from_array(sf_diag%snow_thick_lyr_surft)
+  cube = map_from_land(cube_land)
+
+CASE ( 'snow_cover_surft' )
+  cube_land = cube_from_array(sf_diag%snow_cover_surft)
+  cube = map_from_land(cube_land)
+
+CASE ( 'snow_enthl_0_surft' )
+  cube_land = cube_from_array(sf_diag%snow_enthl_0_surft)
+  cube = map_from_land(cube_land)
+
+CASE ( 'surf_snow_t_htf_flux' )
+  cube_land = cube_from_array(sf_diag%surf_snow_t_htf_flux)
+  cube = map_from_land(cube_land)
+
 
 CASE DEFAULT
   CALL log_fatal("extract_var",                                                &

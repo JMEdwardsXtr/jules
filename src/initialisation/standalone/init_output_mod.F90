@@ -961,6 +961,48 @@ DO j = 1,nvars
   CASE ( 'v10m_n' )
     sf_diag % l_v10m_n = .TRUE.
 
+  CASE ( 'snow_mass_grnd_surft' )
+    sf_diag % l_snow_mass_grnd_surft = .TRUE.
+
+  CASE ( 'snow_frzmass_grnd_surft' )
+    sf_diag % l_snow_frzmass_grnd_surft = .TRUE.
+
+  CASE ( 'snow_liqmass_grnd_surft' )
+    sf_diag % l_snow_liqmass_grnd_surft = .TRUE.
+
+  CASE ( 'snow_enthl_grnd_surft' )
+    sf_diag % l_snow_enthl_grnd_surft = .TRUE.
+
+  CASE ( 'snow_sa_grnd_surft' )
+    sf_diag % l_snow_sa_grnd_surft = .TRUE.
+
+  CASE ( 'snow_mass_lyr_surft' )
+    sf_diag % l_snow_mass_lyr_surft = .TRUE.
+
+  CASE ( 'snow_frzmass_lyr_surft' )
+    sf_diag % l_snow_frzmass_lyr_surft = .TRUE.
+
+  CASE ( 'snow_liqmass_lyr_surft' )
+    sf_diag % l_snow_liqmass_lyr_surft = .TRUE.
+
+  CASE ( 'snow_enthl_lyr_surft' )
+    sf_diag % l_snow_enthl_lyr_surft = .TRUE.
+
+  CASE ( 'snow_sa_lyr_surft' )
+    sf_diag % l_snow_sa_lyr_surft = .TRUE.
+
+  CASE ( 'snow_thick_lyr_surft' )
+    sf_diag % l_snow_thick_lyr_surft = .TRUE.
+
+  CASE ( 'snow_cover_surft' )
+    sf_diag % l_snow_cover_surft = .TRUE.
+
+  CASE ( 'snow_enthl_0_surft' )
+    sf_diag % l_snow_enthl_0_surft = .TRUE.
+
+  CASE ( 'surf_snow_t_htf_flux' )
+    sf_diag % l_surf_snow_t_htf_flux = .TRUE.
+
     !---------------------------------------------------------------------------
     ! Below here for diagnostics that are not in sf_diags.
     !---------------------------------------------------------------------------

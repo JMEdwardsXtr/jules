@@ -111,6 +111,8 @@ USE jules_sea_seaice_mod, ONLY: nice, nice_use
 
 USE jules_soil_mod, ONLY: sm_levels
 
+USE jules_snow_mod, ONLY: nsmax
+
 USE sf_diags_mod, ONLY: sf_diag
 
 USE theta_field_sizes, ONLY: t_i_length, t_j_length
@@ -698,6 +700,206 @@ ELSE
   CALL ereport( "Error when allocating sf_diag for snow. ",                    &
                 errcode, " Check " // TRIM(RoutineName) )
 END IF
+
+!-----------------------------------------------------------------------------
+! Diagnostics for snow pack
+!-----------------------------------------------------------------------------
+IF ( sf_diag % l_snow_mass_grnd_surft ) THEN
+  ALLOCATE( sf_diag%snow_mass_grnd_surft(land_pts,nsurft), stat = error )
+  error_sum = error_sum + error
+ELSE
+  ALLOCATE( sf_diag%snow_mass_grnd_surft(1,1), stat = error )
+  error_sum = error_sum + error
+END IF
+IF ( error_sum == 0 ) THEN
+  sf_diag%snow_mass_grnd_surft(:,:) = 0.0
+ELSE
+  CALL ereport( "Error when allocating sf_diag % snow_mass_grnd_surft.",      &
+                errcode, " Check " // TRIM(RoutineName) )
+END IF
+
+IF ( sf_diag % l_snow_frzmass_grnd_surft ) THEN
+  ALLOCATE( sf_diag%snow_frzmass_grnd_surft(land_pts,nsurft), stat = error )
+  error_sum = error_sum + error
+ELSE
+  ALLOCATE( sf_diag%snow_frzmass_grnd_surft(1,1), stat = error )
+  error_sum = error_sum + error
+END IF
+IF ( error_sum == 0 ) THEN
+  sf_diag%snow_frzmass_grnd_surft(:,:) = 0.0
+ELSE
+  CALL ereport( "Error when allocating sf_diag % snow_frzmass_grnd_surft.",   &
+                errcode, " Check " // TRIM(RoutineName) )
+END IF
+
+IF ( sf_diag % l_snow_liqmass_grnd_surft ) THEN
+  ALLOCATE( sf_diag%snow_liqmass_grnd_surft(land_pts,nsurft), stat = error )
+  error_sum = error_sum + error
+ELSE
+  ALLOCATE( sf_diag%snow_liqmass_grnd_surft(1,1), stat = error )
+  error_sum = error_sum + error
+END IF
+IF ( error_sum == 0 ) THEN
+  sf_diag%snow_liqmass_grnd_surft(:,:) = 0.0
+ELSE
+  CALL ereport( "Error when allocating sf_diag % snow_liqmass_grnd_surft.",   &
+                errcode, " Check " // TRIM(RoutineName) )
+END IF
+
+IF ( sf_diag % l_snow_enthl_grnd_surft ) THEN
+  ALLOCATE( sf_diag%snow_enthl_grnd_surft(land_pts,nsurft), stat = error )
+  error_sum = error_sum + error
+ELSE
+  ALLOCATE( sf_diag%snow_enthl_grnd_surft(1,1), stat = error )
+  error_sum = error_sum + error
+END IF
+IF ( error_sum == 0 ) THEN
+  sf_diag%snow_enthl_grnd_surft(:,:) = 0.0
+ELSE
+  CALL ereport( "Error when allocating sf_diag % snow_enthl_grnd_surft.",     &
+                errcode, " Check " // TRIM(RoutineName) )
+END IF
+
+IF ( sf_diag % l_snow_sa_grnd_surft ) THEN
+  ALLOCATE( sf_diag%snow_sa_grnd_surft(land_pts,nsurft), stat = error )
+  error_sum = error_sum + error
+ELSE
+  ALLOCATE( sf_diag%snow_sa_grnd_surft(1,1), stat = error )
+  error_sum = error_sum + error
+END IF
+IF ( error_sum == 0 ) THEN
+  sf_diag%snow_sa_grnd_surft(:,:) = 0.0
+ELSE
+  CALL ereport( "Error when allocating sf_diag % snow_sa_grnd_surft.",        &
+                errcode, " Check " // TRIM(RoutineName) )
+END IF
+
+IF ( sf_diag % l_snow_mass_lyr_surft ) THEN
+  ALLOCATE( sf_diag%snow_mass_lyr_surft(land_pts,nsurft,nsmax), stat = error )
+  error_sum = error_sum + error
+ELSE
+  ALLOCATE( sf_diag%snow_mass_lyr_surft(1,1,1), stat = error )
+  error_sum = error_sum + error
+END IF
+IF ( error_sum == 0 ) THEN
+  sf_diag%snow_mass_lyr_surft(:,:,:) = 0.0
+ELSE
+  CALL ereport( "Error when allocating sf_diag % snow_mass_lyr_surft.",       &
+                errcode, " Check " // TRIM(RoutineName) )
+END IF
+
+IF ( sf_diag % l_snow_frzmass_lyr_surft ) THEN
+  ALLOCATE( sf_diag%snow_frzmass_lyr_surft(land_pts,nsurft,nsmax), stat = error )
+  error_sum = error_sum + error
+ELSE
+  ALLOCATE( sf_diag%snow_frzmass_lyr_surft(1,1,1), stat = error )
+  error_sum = error_sum + error
+END IF
+IF ( error_sum == 0 ) THEN
+  sf_diag%snow_frzmass_lyr_surft(:,:,:) = 0.0
+ELSE
+  CALL ereport( "Error when allocating sf_diag % snow_frzmass_lyr_surft.",    &
+                errcode, " Check " // TRIM(RoutineName) )
+END IF
+
+IF ( sf_diag % l_snow_liqmass_lyr_surft ) THEN
+  ALLOCATE( sf_diag%snow_liqmass_lyr_surft(land_pts,nsurft,nsmax), stat = error )
+  error_sum = error_sum + error
+ELSE
+  ALLOCATE( sf_diag%snow_liqmass_lyr_surft(1,1,1), stat = error )
+  error_sum = error_sum + error
+END IF
+IF ( error_sum == 0 ) THEN
+  sf_diag%snow_liqmass_lyr_surft(:,:,:) = 0.0
+ELSE
+  CALL ereport( "Error when allocating sf_diag % snow_liqmass_lyr_surft.",    &
+                errcode, " Check " // TRIM(RoutineName) )
+END IF
+
+IF ( sf_diag % l_snow_enthl_lyr_surft ) THEN
+  ALLOCATE( sf_diag%snow_enthl_lyr_surft(land_pts,nsurft,nsmax), stat = error )
+  error_sum = error_sum + error
+ELSE
+  ALLOCATE( sf_diag%snow_enthl_lyr_surft(1,1,1), stat = error )
+  error_sum = error_sum + error
+END IF
+IF ( error_sum == 0 ) THEN
+  sf_diag%snow_enthl_lyr_surft(:,:,:) = 0.0
+ELSE
+  CALL ereport( "Error when allocating sf_diag % snow_enthl_lyr_surft.",      &
+                errcode, " Check " // TRIM(RoutineName) )
+END IF
+
+IF ( sf_diag % l_snow_sa_lyr_surft ) THEN
+  ALLOCATE( sf_diag%snow_sa_lyr_surft(land_pts,nsurft,nsmax), stat = error )
+  error_sum = error_sum + error
+ELSE
+  ALLOCATE( sf_diag%snow_sa_lyr_surft(1,1,1), stat = error )
+  error_sum = error_sum + error
+END IF
+IF ( error_sum == 0 ) THEN
+  sf_diag%snow_sa_lyr_surft(:,:,:) = 0.0
+ELSE
+  CALL ereport( "Error when allocating sf_diag % snow_sa_lyr_surft.",         &
+                errcode, " Check " // TRIM(RoutineName) )
+END IF
+
+IF ( sf_diag % l_snow_thick_lyr_surft ) THEN
+  ALLOCATE( sf_diag%snow_thick_lyr_surft(land_pts,nsurft,nsmax), stat = error )
+  error_sum = error_sum + error
+ELSE
+  ALLOCATE( sf_diag%snow_thick_lyr_surft(1,1,1), stat = error )
+  error_sum = error_sum + error
+END IF
+IF ( error_sum == 0 ) THEN
+  sf_diag%snow_thick_lyr_surft(:,:,:) = 0.0
+ELSE
+  CALL ereport( "Error when allocating sf_diag % snow_thick_lyr_surft.",      &
+                errcode, " Check " // TRIM(RoutineName) )
+END IF
+
+IF ( sf_diag % l_snow_cover_surft ) THEN
+  ALLOCATE( sf_diag%snow_cover_surft(land_pts,nsurft), stat = error )
+  error_sum = error_sum + error
+ELSE
+  ALLOCATE( sf_diag%snow_cover_surft(1,1), stat = error )
+  error_sum = error_sum + error
+END IF
+IF ( error_sum == 0 ) THEN
+  sf_diag%snow_cover_surft(:,:) = 0.0
+ELSE
+  CALL ereport( "Error when allocating sf_diag % snow_cover_surft.",          &
+                errcode, " Check " // TRIM(RoutineName) )
+END IF
+
+IF ( sf_diag % l_snow_enthl_0_surft ) THEN
+  ALLOCATE( sf_diag%snow_enthl_0_surft(land_pts,nsurft), stat = error )
+  error_sum = error_sum + error
+ELSE
+  ALLOCATE( sf_diag%snow_enthl_0_surft(1,1), stat = error )
+  error_sum = error_sum + error
+END IF
+IF ( error_sum == 0 ) THEN
+  sf_diag%snow_enthl_0_surft(:,:) = 0.0
+ELSE
+  CALL ereport( "Error when allocating sf_diag % snow_enthl_0_surft.",        &
+                errcode, " Check " // TRIM(RoutineName) )
+END IF
+
+IF ( sf_diag % l_surf_snow_t_htf_flux ) THEN
+  ALLOCATE( sf_diag%surf_snow_t_htf_flux(land_pts,nsurft), stat = error )
+  error_sum = error_sum + error
+ELSE
+  ALLOCATE( sf_diag%surf_snow_t_htf_flux(1,1), stat = error )
+  error_sum = error_sum + error
+END IF
+IF ( error_sum == 0 ) THEN
+  sf_diag%surf_snow_t_htf_flux(:,:) = 0.0
+ELSE
+  CALL ereport( "Error when allocating sf_diag % surf_snow_t_htf_flux.",      &
+                errcode, " Check " // TRIM(RoutineName) )
+END IF
+
 
 !-----------------------------------------------------------------------------
 ! Transpiration fluxes.
