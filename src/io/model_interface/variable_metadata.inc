@@ -9354,4 +9354,186 @@ DATA metadata(722) / var_metadata(                                             &
 ! Units
     "kg s-1"                                                                   &
   ) /
+!-----------------------------------------------------------------------------
+! Metadata for snow_mass_grnd_surft
+!-----------------------------------------------------------------------------
+DATA metadata(723) / var_metadata(                                            &
+! String identifier
+    'snow_mass_grnd_surft',                                                   &
+! Variable type
+    var_type_surft,                                                           &
+! Long name
+    "Total snow mass on ground on surface tiles",                             &
+! Units
+    "kg m-2"                                                                  &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for snow_frzmass_grnd_surft
+!-----------------------------------------------------------------------------
+DATA metadata(724) / var_metadata(                                            &
+! String identifier
+    'snow_frzmass_grnd_surft',                                                &
+! Variable type
+    var_type_surft,                                                           &
+! Long name
+    "Total frozen snow mass on ground on surface tiles",                      &
+! Units
+    "kg m-2"                                                                  &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for snow_liqmass_grnd_surft
+!-----------------------------------------------------------------------------
+DATA metadata(725) / var_metadata(                                            &
+! String identifier
+    'snow_liqmass_grnd_surft',                                                &
+! Variable type
+    var_type_surft,                                                           &
+! Long name
+    "Total liquid snow mass on ground on surface tiles",                      &
+! Units
+    "kg m-2"                                                                  &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for snow_enthl_grnd_surft
+!-----------------------------------------------------------------------------
+DATA metadata(726) / var_metadata(                                            &
+! String identifier
+    'snow_enthl_grnd_surft',                                                  &
+! Variable type
+    var_type_surft,                                                           &
+! Long name
+    "Total snow enthalpy on ground on surface tiles",                         &
+! Units
+    "J m-2"                                                                   &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for snow_sa_grnd_surft
+!-----------------------------------------------------------------------------
+DATA metadata(727) / var_metadata(                                            &
+! String identifier
+    'snow_sa_grnd_surft',                                                     &
+! Variable type
+    var_type_surft,                                                           &
+! Long name
+    "Total snow area on ground on surface tiles",                             &
+! Units
+    "m2 m-2"                                                                  &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for snow_mass_lyr_surft
+!-----------------------------------------------------------------------------
+DATA metadata(728) / var_metadata(                                            &
+! String identifier
+    'snow_mass_lyr_surft',                                                    &
+! Variable type
+    var_type_snow,                                                            &
+! Long name
+    "Total snow mass in snow layers on surface tiles",                        &
+! Units
+    "kg m-2"                                                                  &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for snow_frzmass_lyr_surft
+!-----------------------------------------------------------------------------
+DATA metadata(729) / var_metadata(                                            &
+! String identifier
+    'snow_frzmass_lyr_surft',                                                 &
+! Variable type
+    var_type_snow,                                                            &
+! Long name
+    "Total frozen snow mass in snow layers on surface tiles",                 &
+! Units
+    "kg m-2"                                                                  &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for snow_liqmass_lyr_surft
+!-----------------------------------------------------------------------------
+DATA metadata(730) / var_metadata(                                            &
+! String identifier
+    'snow_liqmass_lyr_surft',                                                 &
+! Variable type
+    var_type_snow,                                                            &
+! Long name
+    "Total liquid snow mass in snow layers on surface tiles",                 &
+! Units
+    "kg m-2"                                                                  &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for snow_enthl_lyr_surft
+!-----------------------------------------------------------------------------
+DATA metadata(731) / var_metadata(                                            &
+! String identifier
+    'snow_enthl_lyr_surft',                                                   &
+! Variable type
+    var_type_snow,                                                            &
+! Long name
+    "Total snow enthalpy in snow layers on surface tiles",                    &
+! Units
+    "J m-2"                                                                   &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for snow_sa_lyr_surft
+!-----------------------------------------------------------------------------
+DATA metadata(732) / var_metadata(                                            &
+! String identifier
+    'snow_sa_lyr_surft',                                                      &
+! Variable type
+    var_type_snow,                                                            &
+! Long name
+    "Total snow specific area in snow layers on surface tiles",               &
+! Units
+    "m2 m-2"                                                                  &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for snow_thick_lyr_surft
+!-----------------------------------------------------------------------------
+DATA metadata(733) / var_metadata(                                            &
+! String identifier
+    'snow_thick_lyr_surft',                                                   &
+! Variable type
+    var_type_snow,                                                            &
+! Long name
+    "Snow thickness in snow layers on surface tiles",                         &
+! Units
+    "m"                                                                       &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for snow_cover_surft
+!-----------------------------------------------------------------------------
+DATA metadata(734) / var_metadata(                                            &
+! String identifier
+    'snow_cover_surft',                                                       &
+! Variable type
+    var_type_surft,                                                           &
+! Long name
+    "Snow cover on surface tiles",                                            &
+! Units
+    "1"                                                                       &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for snow_enthl_0_surft
+!-----------------------------------------------------------------------------
+DATA metadata(735) / var_metadata(                                            &
+! String identifier
+    'snow_enthl_0_surft',                                                     &
+! Variable type
+    var_type_surft,                                                           &
+! Long name
+    "Snow enthalpy represented by zero-layer scheme on surface tiles",        &
+! Units
+    "J m-2"                                                                   &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for surf_snow_t_htf_flux
+!-----------------------------------------------------------------------------
+DATA metadata(736) / var_metadata(                                            &
+! String identifier
+    'surf_snow_t_htf_flux',                                                   &
+! Variable type
+    var_type_surft,                                                           &
+! Long name
+    "Heat flux into the top of the snow pack on surface tiles",               &
+! Units
+    "W m-2"                                                                   &
+  ) /
 #endif

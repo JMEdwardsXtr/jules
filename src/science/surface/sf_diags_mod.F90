@@ -83,6 +83,20 @@ TYPE :: strnewsfdiag
   LOGICAL :: l_resp_p_pft    = .FALSE. ! 692 plant respiration
   LOGICAL :: l_tau_1         = .FALSE. ! 695 Grid-box mean momentum flux
   LOGICAL :: l_tau_surft     = .FALSE. ! 696 Momentum flux in surface tiles
+  LOGICAL :: l_snow_mass_grnd_surft          = .FALSE.
+  LOGICAL :: l_snow_frzmass_grnd_surft       = .FALSE.
+  LOGICAL :: l_snow_liqmass_grnd_surft       = .FALSE.
+  LOGICAL :: l_snow_enthl_grnd_surft         = .FALSE.
+  LOGICAL :: l_snow_sa_grnd_surft            = .FALSE.
+  LOGICAL :: l_snow_mass_lyr_surft           = .FALSE.
+  LOGICAL :: l_snow_frzmass_lyr_surft        = .FALSE.
+  LOGICAL :: l_snow_liqmass_lyr_surft        = .FALSE.
+  LOGICAL :: l_snow_enthl_lyr_surft          = .FALSE.
+  LOGICAL :: l_snow_sa_lyr_surft             = .FALSE.
+  LOGICAL :: l_snow_thick_lyr_surft          = .FALSE.
+  LOGICAL :: l_snow_cover_surft              = .FALSE.
+  LOGICAL :: l_snow_enthl_0_surft            = .FALSE.
+  LOGICAL :: l_surf_snow_t_htf_flux          = .FALSE.
 
   REAL(KIND=real_jlslsm), ALLOCATABLE :: z0h_eff_gb(:,:)
   !                    27      effective roughness length for heat
@@ -160,6 +174,41 @@ TYPE :: strnewsfdiag
   !                    486      Soil moisture rate modifier of soil respiration
   REAL(KIND=real_jlslsm), ALLOCATABLE :: fprf(:)
   !                    489      Soil respiration rate modifier due to vegetation cover
+
+  ! =========================================================================
+  ! Snow Diagnostics
+  REAL, ALLOCATABLE :: snow_mass_grnd_surft(:, :)
+  !                    500      Snow mass on ground on each surface tile
+  REAL, ALLOCATABLE :: snow_frzmass_grnd_surft(:, :)
+  !                    501      Frozen snow mass on ground on each surface tile
+  REAL, ALLOCATABLE :: snow_liqmass_grnd_surft(:, :)
+  !                    502      Liquid snow mass on ground on each surface tile
+  REAL, ALLOCATABLE :: snow_enthl_grnd_surft(:, :)
+  !                    503      Snow enthalpy on ground on each surface tile
+  REAL, ALLOCATABLE :: snow_sa_grnd_surft(:, :)
+  !                    504      Snow surface area on ground on each surface tile
+  REAL, ALLOCATABLE :: snow_mass_lyr_surft(:, :, :)
+  !                    505      Snow mass in layers on each surface tile
+  REAL, ALLOCATABLE :: snow_frzmass_lyr_surft(:, :, :)
+  !                    506      Frozen snow mass in layers on each surface tile
+  REAL, ALLOCATABLE :: snow_liqmass_lyr_surft(:, :, :)
+  !                    507      Liquid snow mass in layers on each surface tile
+  REAL, ALLOCATABLE :: snow_enthl_lyr_surft(:, :, :)
+  !                    508      Snow enthalpy in layers on each surface tile
+  REAL, ALLOCATABLE :: snow_sa_lyr_surft(:, :, :)
+  !                    509      Snow surface area in layers on each surface tile
+  REAL, ALLOCATABLE :: snow_thick_lyr_surft(:, :, :)
+  !                    510      Snow surface area in layers on each surface tile
+  REAL, ALLOCATABLE :: snow_cover_surft(:, :)
+  !                    511      Snow cover on each surface tile
+  REAL, ALLOCATABLE :: snow_enthl_0_surft(:, :)
+  !                    512      Snow enthalpy in 0-layer scheme on each
+  !                             surface tile
+  REAL, ALLOCATABLE :: surf_snow_t_htf_flux(:, :)
+  !                    513      Heat flux into the top of the snowpack on
+  !                             each surface tile
+  ! =========================================================================
+
   REAL(KIND=real_jlslsm), ALLOCATABLE :: lw_up_sice_weighted_cat(:,:,:)
   !                    530      category ice area weighted upward LW flux
   !                             over sea ice after boundary layer
