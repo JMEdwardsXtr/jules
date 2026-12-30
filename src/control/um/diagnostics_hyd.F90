@@ -724,7 +724,7 @@ IF (sf(501,8)) THEN
       CALL expand_from_mask (                                                 &
           stashwork(si(501,8,im_index) + (pslevel_out-1) * npoints_ij),       &
           sf_diag%snow_frzmass_grnd_surft(:,pslevel),                         &
-          land_sea_mask, npoits_ij, land_points_expand)
+          land_sea_mask, npoints_ij, land_points_expand)
     END IF
   END DO
 END IF
