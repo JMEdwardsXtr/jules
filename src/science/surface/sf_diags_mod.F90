@@ -686,6 +686,7 @@ SUBROUTINE alloc_sf_imp(sf_diag, l_apply_diag, land_points)
 
 USE atm_fields_bounds_mod, ONLY: udims, vdims, pdims, tdims
 USE jules_sea_seaice_mod, ONLY: nice, nice_use
+USE jules_snow_mod, ONLY: nsmax
 USE jules_surface_mod, ONLY: IScrnTDiag, IP_ScrnDecpl2, IP_ScrnDecpl3
 USE model_domain_mod, ONLY: model_type, mt_single_column, mt_lfric
 USE nlsizes_namelist_mod, ONLY: ntiles
@@ -994,9 +995,9 @@ ELSE
 END IF
 
 IF (sf_diag%l_surf_snow_t_htf_flux ) THEN
-  ALLOCATE(sf_diag%snow_surf_snow_t_htf_flux(land_points,ntiles))
+  ALLOCATE(sf_diag%surf_snow_t_htf_flux(land_points,ntiles))
 ELSE
-  ALLOCATE(sf_diag%snow_surf_snow_t_htf_flux(1,1))
+  ALLOCATE(sf_diag%surf_snow_t_htf_flux(1,1))
 END IF
 
 IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
