@@ -695,25 +695,17 @@ END IF
 ! Item 500 snow_mass_grnd_surft
 
 IF (sf(500,8)) THEN
-  ! DEPENDS ON: set_pseudo_list
   CALL set_pseudo_list(nsurft,len_stlist,                                     &
        stlist(1,stindex(1,500,8,im_index)),                                   &
-       plltile,stash_pseudo_levels,num_stash_pseudo,                          &
-       icode,cmessage)
-  IF (icode >  0) THEN
-    cmessage= RoutineName //                                                  &
-      " : error in set_pseudo_list(item 500 = snow_mass_grnd_surft)"
-    GO TO 9999
-  END IF
+       plltile,stash_pseudo_levels,num_stash_pseudo)
   pslevel_out = 0
   DO pslevel = 1,nsurft
     IF (plltile(pslevel)) THEN
       pslevel_out = pslevel_out + 1
       CALL expand_from_mask (                                                 &
-          stashwork(si(500,8,im_index) + (pslevel_out-1)                      &
-          * row_length * rows),                                               &
+          stashwork(si(500,8,im_index) + (pslevel_out-1) * npoints_ij),       &
           sf_diag%snow_mass_grnd_surft(:,pslevel),                            &
-          land_sea_mask,row_length * rows,land_points)
+          land_sea_mask, npoints_ij, land_points_expand)
     END IF
   END DO
 END IF
@@ -722,25 +714,17 @@ END IF
 ! Item 501 snow_frzmass_grnd_surft
 
 IF (sf(501,8)) THEN
-  ! DEPENDS ON: set_pseudo_list
   CALL set_pseudo_list(nsurft,len_stlist,                                     &
        stlist(1,stindex(1,501,8,im_index)),                                   &
-       plltile,stash_pseudo_levels,num_stash_pseudo,                          &
-       icode,cmessage)
-  IF (icode >  0) THEN
-    cmessage= RoutineName //                                                  &
-      " : error in set_pseudo_list(item 501 = snow_frzmass_grnd_surft)"
-    GO TO 9999
-  END IF
+       plltile,stash_pseudo_levels,num_stash_pseudo)
   pslevel_out = 0
   DO pslevel = 1,nsurft
     IF (plltile(pslevel)) THEN
       pslevel_out = pslevel_out + 1
       CALL expand_from_mask (                                                 &
-          stashwork(si(501,8,im_index) + (pslevel_out-1)                      &
-          * row_length * rows),                                               &
+          stashwork(si(501,8,im_index) + (pslevel_out-1) * npoints_ij),       &
           sf_diag%snow_frzmass_grnd_surft(:,pslevel),                         &
-          land_sea_mask,row_length * rows,land_points)
+          land_sea_mask, npoits_ij, land_points_expand)
     END IF
   END DO
 END IF
@@ -749,25 +733,17 @@ END IF
 ! Item 502 snow_liqmass_grnd_surft
 
 IF (sf(502,8)) THEN
-  ! DEPENDS ON: set_pseudo_list
   CALL set_pseudo_list(nsurft,len_stlist,                                     &
        stlist(1,stindex(1,502,8,im_index)),                                   &
-       plltile,stash_pseudo_levels,num_stash_pseudo,                          &
-       icode,cmessage)
-  IF (icode >  0) THEN
-    cmessage= RoutineName //                                                  &
-      " : error in set_pseudo_list(item 502 = snow_liqmass_grnd_surft)"
-    GO TO 9999
-  END IF
+       plltile,stash_pseudo_levels,num_stash_pseudo)
   pslevel_out = 0
   DO pslevel = 1,nsurft
     IF (plltile(pslevel)) THEN
       pslevel_out = pslevel_out + 1
       CALL expand_from_mask (                                                 &
-          stashwork(si(502,8,im_index) + (pslevel_out-1)                      &
-          * row_length * rows),                                               &
+          stashwork(si(502,8,im_index) + (pslevel_out-1) * npoints_ij),       &
           sf_diag%snow_liqmass_grnd_surft(:,pslevel),                         &
-          land_sea_mask,row_length * rows,land_points)
+          land_sea_mask, npoints_ij, land_points_expand)
     END IF
   END DO
 END IF
@@ -776,25 +752,17 @@ END IF
 ! Item 503 snow_enthl_grnd_surft
 
 IF (sf(503,8)) THEN
-  ! DEPENDS ON: set_pseudo_list
   CALL set_pseudo_list(nsurft,len_stlist,                                     &
        stlist(1,stindex(1,503,8,im_index)),                                   &
-       plltile,stash_pseudo_levels,num_stash_pseudo,                          &
-       icode,cmessage)
-  IF (icode >  0) THEN
-    cmessage= RoutineName //                                                  &
-      " : error in set_pseudo_list(item 503 = snow_enthl_grnd_surft)"
-    GO TO 9999
-  END IF
+       plltile,stash_pseudo_levels,num_stash_pseudo)
   pslevel_out = 0
   DO pslevel = 1,nsurft
     IF (plltile(pslevel)) THEN
       pslevel_out = pslevel_out + 1
       CALL expand_from_mask (                                                 &
-          stashwork(si(503,8,im_index) + (pslevel_out-1)                      &
-          * row_length * rows),                                               &
+          stashwork(si(503,8,im_index) + (pslevel_out-1) * npoints_ij),       &
           sf_diag%snow_enthl_grnd_surft(:,pslevel),                           &
-          land_sea_mask,row_length * rows,land_points)
+          land_sea_mask, npoints_ij, land_points_expand)
     END IF
   END DO
 END IF
@@ -803,25 +771,17 @@ END IF
 ! Item 504 snow_sa_grnd_surft
 
 IF (sf(504,8)) THEN
-  ! DEPENDS ON: set_pseudo_list
   CALL set_pseudo_list(nsurft,len_stlist,                                     &
        stlist(1,stindex(1,504,8,im_index)),                                   &
-       plltile,stash_pseudo_levels,num_stash_pseudo,                          &
-       icode,cmessage)
-  IF (icode >  0) THEN
-    cmessage= RoutineName //                                                  &
-      " : error in set_pseudo_list(item 504 = snow_sa_grnd_surft)"
-    GO TO 9999
-  END IF
+       plltile,stash_pseudo_levels,num_stash_pseudo)
   pslevel_out = 0
   DO pslevel = 1,nsurft
     IF (plltile(pslevel)) THEN
       pslevel_out = pslevel_out + 1
       CALL expand_from_mask (                                                 &
-          stashwork(si(504,8,im_index) + (pslevel_out-1)                      &
-          * row_length * rows),                                               &
+          stashwork(si(504,8,im_index) + (pslevel_out-1) * npoints_ij),       &
           sf_diag%snow_sa_grnd_surft(:,pslevel),                              &
-          land_sea_mask,row_length * rows,land_points)
+          land_sea_mask, npoints_ij, land_points_expand)
     END IF
   END DO
 END IF
@@ -833,16 +793,9 @@ END IF
 ! Item 505 snow_mass_lyr_surft
 
 IF (sf(505,8)) THEN
-  ! DEPENDS ON: set_pseudo_list
   CALL set_pseudo_list(nsurft * nsmax,len_stlist,                             &
        stlist(1,stindex(1,505,8,im_index)),                                   &
-       pllsnlyr,stash_pseudo_levels,num_stash_pseudo,                         &
-       icode,cmessage)
-  IF (icode >  0) THEN
-    cmessage= RoutineName //                                                  &
-      " : error in set_pseudo_list(item 505 = snow_mass_lyr_surft)"
-    GO TO 9999
-  END IF
+       pllsnlyr,stash_pseudo_levels,num_stash_pseudo)
   pslevel_out = 0
   DO ns = 1, nsmax
     DO j = 1, nsurft
@@ -850,10 +803,9 @@ IF (sf(505,8)) THEN
       IF (pllsnlyr(pslevel)) THEN
         pslevel_out = pslevel_out + 1
         CALL expand_from_mask (                                               &
-            stashwork(si(505,8,im_index) + (pslevel_out-1)                    &
-            * row_length * rows),                                             &
+            stashwork(si(505,8,im_index) + (pslevel_out-1) * npoints_ij),     &
             sf_diag%snow_mass_lyr_surft(:,j,ns),                              &
-            land_sea_mask,row_length * rows,land_points)
+            land_sea_mask, npoints_ij, land_points_expand)
       END IF
     END DO
   END DO
@@ -863,16 +815,9 @@ END IF
 ! Item 506 snow_frzmass_lyr_surft
 
 IF (sf(506,8)) THEN
-  ! DEPENDS ON: set_pseudo_list
   CALL set_pseudo_list(nsurft * nsmax,len_stlist,                             &
        stlist(1,stindex(1,506,8,im_index)),                                   &
-       pllsnlyr,stash_pseudo_levels,num_stash_pseudo,                         &
-       icode,cmessage)
-  IF (icode >  0) THEN
-    cmessage= RoutineName //                                                  &
-      " : error in set_pseudo_list(item 506 = snow_frzmass_lyr_surft)"
-    GO TO 9999
-  END IF
+       pllsnlyr,stash_pseudo_levels,num_stash_pseudo)
   pslevel_out = 0
   DO ns = 1, nsmax
     DO j = 1, nsurft
@@ -880,10 +825,9 @@ IF (sf(506,8)) THEN
       IF (pllsnlyr(pslevel)) THEN
         pslevel_out = pslevel_out + 1
         CALL expand_from_mask (                                               &
-            stashwork(si(506,8,im_index) + (pslevel_out-1)                    &
-            * row_length * rows),                                             &
+            stashwork(si(506,8,im_index) + (pslevel_out-1) * npoints_ij),     &
             sf_diag%snow_frzmass_lyr_surft(:,j,ns),                           &
-            land_sea_mask,row_length * rows,land_points)
+            land_sea_mask, npoints_ij, land_points_expand)
       END IF
     END DO
   END DO
@@ -893,16 +837,9 @@ END IF
 ! Item 507 snow_liqmass_lyr_surft
 
 IF (sf(507,8)) THEN
-  ! DEPENDS ON: set_pseudo_list
   CALL set_pseudo_list(nsurft * nsmax,len_stlist,                             &
        stlist(1,stindex(1,507,8,im_index)),                                   &
-       pllsnlyr,stash_pseudo_levels,num_stash_pseudo,                         &
-       icode,cmessage)
-  IF (icode >  0) THEN
-    cmessage= RoutineName //                                                  &
-      " : error in set_pseudo_list(item 507 = snow_liqmass_lyr_surft)"
-    GO TO 9999
-  END IF
+       pllsnlyr,stash_pseudo_levels,num_stash_pseudo)
   pslevel_out = 0
   DO ns = 1, nsmax
     DO j = 1, nsurft
@@ -910,10 +847,9 @@ IF (sf(507,8)) THEN
       IF (pllsnlyr(pslevel)) THEN
         pslevel_out = pslevel_out + 1
         CALL expand_from_mask (                                               &
-            stashwork(si(507,8,im_index) + (pslevel_out-1)                    &
-            * row_length * rows),                                             &
+            stashwork(si(507,8,im_index) + (pslevel_out-1) * npoints_ij),     &
             sf_diag%snow_liqmass_lyr_surft(:,j,ns),                           &
-            land_sea_mask,row_length * rows,land_points)
+            land_sea_mask, npoints_ij, land_points_expand)
       END IF
     END DO
   END DO
@@ -923,16 +859,9 @@ END IF
 ! Item 508 snow_enthl_lyr_surft
 
 IF (sf(508,8)) THEN
-  ! DEPENDS ON: set_pseudo_list
   CALL set_pseudo_list(nsurft * nsmax,len_stlist,                             &
        stlist(1,stindex(1,508,8,im_index)),                                   &
-       pllsnlyr,stash_pseudo_levels,num_stash_pseudo,                         &
-       icode,cmessage)
-  IF (icode >  0) THEN
-    cmessage= RoutineName //                                                  &
-      " : error in set_pseudo_list(item 508 = snow_enthl_lyr_surft)"
-    GO TO 9999
-  END IF
+       pllsnlyr,stash_pseudo_levels,num_stash_pseudo)
   pslevel_out = 0
   DO ns = 1, nsmax
     DO j = 1, nsurft
@@ -940,10 +869,9 @@ IF (sf(508,8)) THEN
       IF (pllsnlyr(pslevel)) THEN
         pslevel_out = pslevel_out + 1
         CALL expand_from_mask (                                               &
-            stashwork(si(508,8,im_index) + (pslevel_out-1)                    &
-            * row_length * rows),                                             &
+            stashwork(si(508,8,im_index) + (pslevel_out-1) * npoints_ij),     &
             sf_diag%snow_enthl_lyr_surft(:,j,ns),                             &
-            land_sea_mask,row_length * rows,land_points)
+            land_sea_mask, npoints_ij, land_points_expand)
       END IF
     END DO
   END DO
@@ -953,16 +881,9 @@ END IF
 ! Item 509 snow_sa_lyr_surft
 
 IF (sf(509,8)) THEN
-  ! DEPENDS ON: set_pseudo_list
   CALL set_pseudo_list(nsurft * nsmax,len_stlist,                             &
        stlist(1,stindex(1,509,8,im_index)),                                   &
-       pllsnlyr,stash_pseudo_levels,num_stash_pseudo,                         &
-       icode,cmessage)
-  IF (icode >  0) THEN
-    cmessage= RoutineName //                                                  &
-      " : error in set_pseudo_list(item 509 = snow_sa_lyr_surft)"
-    GO TO 9999
-  END IF
+       pllsnlyr,stash_pseudo_levels,num_stash_pseudo)
   pslevel_out = 0
   DO ns = 1, nsmax
     DO j = 1, nsurft
@@ -970,10 +891,9 @@ IF (sf(509,8)) THEN
       IF (pllsnlyr(pslevel)) THEN
         pslevel_out = pslevel_out + 1
         CALL expand_from_mask (                                               &
-            stashwork(si(509,8,im_index) + (pslevel_out-1)                    &
-            * row_length * rows),                                             &
+            stashwork(si(509,8,im_index) + (pslevel_out-1) * npoints_ij),     &
             sf_diag%snow_sa_lyr_surft(:,j,ns),                                &
-            land_sea_mask,row_length * rows,land_points)
+            land_sea_mask, npoints_ij, land_points_expand)
       END IF
     END DO
   END DO
@@ -982,16 +902,9 @@ END IF
 ! Item 510 snow_thick_lyr_surft
 
 IF (sf(510,8)) THEN
-  ! DEPENDS ON: set_pseudo_list
   CALL set_pseudo_list(nsurft * nsmax,len_stlist,                             &
        stlist(1,stindex(1,510,8,im_index)),                                   &
-       pllsnlyr,stash_pseudo_levels,num_stash_pseudo,                         &
-       icode,cmessage)
-  IF (icode >  0) THEN
-    cmessage= RoutineName //                                                  &
-      " : error in set_pseudo_list(item 510 = snow_thick_lyr_surft)"
-    GO TO 9999
-  END IF
+       pllsnlyr,stash_pseudo_levels,num_stash_pseudo)
   pslevel_out = 0
   DO ns = 1, nsmax
     DO j = 1, nsurft
@@ -999,10 +912,9 @@ IF (sf(510,8)) THEN
       IF (pllsnlyr(pslevel)) THEN
         pslevel_out = pslevel_out + 1
         CALL expand_from_mask (                                               &
-            stashwork(si(510,8,im_index) + (pslevel_out-1)                    &
-            * row_length * rows),                                             &
+            stashwork(si(510,8,im_index) + (pslevel_out-1) * npoints_ij),     &
             sf_diag%snow_thick_lyr_surft(:,j,ns),                             &
-            land_sea_mask,row_length * rows,land_points)
+            land_sea_mask, npoints_ij, land_points_expand)
       END IF
     END DO
   END DO
@@ -1012,73 +924,49 @@ END IF
 ! Additional Bulk Snow Pack Diagnostics
 ! ----------------------------------------------------------------------
 IF (sf(511,8)) THEN
-  ! DEPENDS ON: set_pseudo_list
   CALL set_pseudo_list(nsurft,len_stlist,                                     &
        stlist(1,stindex(1,511,8,im_index)),                                   &
-       plltile,stash_pseudo_levels,num_stash_pseudo,                          &
-       icode,cmessage)
-  IF (icode >  0) THEN
-    cmessage= RoutineName //                                                  &
-      " : error in set_pseudo_list(item 511 = snow_cover_surft)"
-    GO TO 9999
-  END IF
+       plltile,stash_pseudo_levels,num_stash_pseudo)
   pslevel_out = 0
   DO pslevel = 1, nsurft
     IF (plltile(pslevel)) THEN
       pslevel_out = pslevel_out + 1
       CALL expand_from_mask (                                                 &
-          stashwork(si(511,8,im_index) + (pslevel_out-1)                      &
-          * row_length * rows),                                               &
+          stashwork(si(511,8,im_index) + (pslevel_out-1) * npoints_ij),       &
           sf_diag%snow_cover_surft(:,pslevel),                                &
-          land_sea_mask,row_length * rows,land_points)
+          land_sea_mask, npoints_ij, land_points_expand)
     END IF
   END DO
 END IF
 
 IF (sf(512,8)) THEN
-  ! DEPENDS ON: set_pseudo_list
   CALL set_pseudo_list(nsurft,len_stlist,                                     &
        stlist(1,stindex(1,512,8,im_index)),                                   &
-       plltile,stash_pseudo_levels,num_stash_pseudo,                          &
-       icode,cmessage)
-  IF (icode >  0) THEN
-    cmessage= RoutineName //                                                  &
-      " : error in set_pseudo_list(item 512 = snow_enthl_0_surft)"
-    GO TO 9999
-  END IF
+       plltile,stash_pseudo_levels,num_stash_pseudo)
   pslevel_out = 0
   DO pslevel = 1, nsurft
     IF (plltile(pslevel)) THEN
       pslevel_out = pslevel_out + 1
       CALL expand_from_mask (                                                 &
-          stashwork(si(512,8,im_index) + (pslevel_out-1)                      &
-          * row_length * rows),                                               &
+          stashwork(si(512,8,im_index) + (pslevel_out-1) * npoints_ij),       &
           sf_diag%snow_enthl_0_surft(:,pslevel),                              &
-          land_sea_mask,row_length * rows,land_points)
+          land_sea_mask, npoints_ij, land_points_expand)
     END IF
   END DO
 END IF
 
 IF (sf(513,8)) THEN
-  ! DEPENDS ON: set_pseudo_list
   CALL set_pseudo_list(nsurft,len_stlist,                                     &
        stlist(1,stindex(1,513,8,im_index)),                                   &
-       plltile,stash_pseudo_levels,num_stash_pseudo,                          &
-       icode,cmessage)
-  IF (icode >  0) THEN
-    cmessage= RoutineName //                                                  &
-      " : error in set_pseudo_list(item 513 = surf_snow_t_htf_flux)"
-    GO TO 9999
-  END IF
+       plltile,stash_pseudo_levels,num_stash_pseudo)
   pslevel_out = 0
   DO pslevel = 1, nsurft
     IF (plltile(pslevel)) THEN
       pslevel_out = pslevel_out + 1
       CALL expand_from_mask (                                                 &
-          stashwork(si(513,8,im_index) + (pslevel_out-1)                      &
-          * row_length * rows),                                               &
+          stashwork(si(513,8,im_index) + (pslevel_out-1) * npoints_ij),       &
           sf_diag%surf_snow_t_htf_flux(:,pslevel),                            &
-          land_sea_mask,row_length * rows,land_points)
+          land_sea_mask, npoints_ij, land_points_expand)
     END IF
   END DO
 END IF

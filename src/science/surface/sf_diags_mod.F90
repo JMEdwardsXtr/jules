@@ -177,34 +177,34 @@ TYPE :: strnewsfdiag
 
   ! =========================================================================
   ! Snow Diagnostics
-  REAL, ALLOCATABLE :: snow_mass_grnd_surft(:, :)
+  REAL(KIND=real_jlslsm), ALLOCATABLE :: snow_mass_grnd_surft(:, :)
   !                    500      Snow mass on ground on each surface tile
-  REAL, ALLOCATABLE :: snow_frzmass_grnd_surft(:, :)
+  REAL(KIND=real_jlslsm), ALLOCATABLE :: snow_frzmass_grnd_surft(:, :)
   !                    501      Frozen snow mass on ground on each surface tile
-  REAL, ALLOCATABLE :: snow_liqmass_grnd_surft(:, :)
+  REAL(KIND=real_jlslsm), ALLOCATABLE :: snow_liqmass_grnd_surft(:, :)
   !                    502      Liquid snow mass on ground on each surface tile
-  REAL, ALLOCATABLE :: snow_enthl_grnd_surft(:, :)
+  REAL(KIND=real_jlslsm), ALLOCATABLE :: snow_enthl_grnd_surft(:, :)
   !                    503      Snow enthalpy on ground on each surface tile
-  REAL, ALLOCATABLE :: snow_sa_grnd_surft(:, :)
+  REAL(KIND=real_jlslsm), ALLOCATABLE :: snow_sa_grnd_surft(:, :)
   !                    504      Snow surface area on ground on each surface tile
-  REAL, ALLOCATABLE :: snow_mass_lyr_surft(:, :, :)
+  REAL(KIND=real_jlslsm), ALLOCATABLE :: snow_mass_lyr_surft(:, :, :)
   !                    505      Snow mass in layers on each surface tile
-  REAL, ALLOCATABLE :: snow_frzmass_lyr_surft(:, :, :)
+  REAL(KIND=real_jlslsm), ALLOCATABLE :: snow_frzmass_lyr_surft(:, :, :)
   !                    506      Frozen snow mass in layers on each surface tile
-  REAL, ALLOCATABLE :: snow_liqmass_lyr_surft(:, :, :)
+  REAL(KIND=real_jlslsm), ALLOCATABLE :: snow_liqmass_lyr_surft(:, :, :)
   !                    507      Liquid snow mass in layers on each surface tile
-  REAL, ALLOCATABLE :: snow_enthl_lyr_surft(:, :, :)
+  REAL(KIND=real_jlslsm), ALLOCATABLE :: snow_enthl_lyr_surft(:, :, :)
   !                    508      Snow enthalpy in layers on each surface tile
-  REAL, ALLOCATABLE :: snow_sa_lyr_surft(:, :, :)
+  REAL(KIND=real_jlslsm), ALLOCATABLE :: snow_sa_lyr_surft(:, :, :)
   !                    509      Snow surface area in layers on each surface tile
-  REAL, ALLOCATABLE :: snow_thick_lyr_surft(:, :, :)
+  REAL(KIND=real_jlslsm), ALLOCATABLE :: snow_thick_lyr_surft(:, :, :)
   !                    510      Snow surface area in layers on each surface tile
-  REAL, ALLOCATABLE :: snow_cover_surft(:, :)
+  REAL(KIND=real_jlslsm), ALLOCATABLE :: snow_cover_surft(:, :)
   !                    511      Snow cover on each surface tile
-  REAL, ALLOCATABLE :: snow_enthl_0_surft(:, :)
+  REAL(KIND=real_jlslsm), ALLOCATABLE :: snow_enthl_0_surft(:, :)
   !                    512      Snow enthalpy in 0-layer scheme on each
   !                             surface tile
-  REAL, ALLOCATABLE :: surf_snow_t_htf_flux(:, :)
+  REAL(KIND=real_jlslsm), ALLOCATABLE :: surf_snow_t_htf_flux(:, :)
   !                    513      Heat flux into the top of the snowpack on
   !                             each surface tile
   ! =========================================================================
@@ -384,6 +384,22 @@ CASE DEFAULT
   sf_diag%l_resp_p_pft  = l_apply_diag .AND. sf(692,3)
   sf_diag%l_tau_1       = l_apply_diag .AND. sf(695,3)
   sf_diag%l_tau_surft   = l_apply_diag .AND. sf(696,3)
+
+  sf_diag%l_snow_mass_grnd_surft          = l_apply_diag .AND. sf(500,8)
+  sf_diag%l_snow_frzmass_grnd_surft       = l_apply_diag .AND. sf(501,8)
+  sf_diag%l_snow_liqmass_grnd_surft       = l_apply_diag .AND. sf(502,8)
+  sf_diag%l_snow_enthl_grnd_surft         = l_apply_diag .AND. sf(503,8)
+  sf_diag%l_snow_sa_grnd_surft            = l_apply_diag .AND. sf(504,8)
+  sf_diag%l_snow_mass_lyr_surft           = l_apply_diag .AND. sf(505,8)
+  sf_diag%l_snow_frzmass_lyr_surft        = l_apply_diag .AND. sf(506,8)
+  sf_diag%l_snow_liqmass_lyr_surft        = l_apply_diag .AND. sf(507,8)
+  sf_diag%l_snow_enthl_lyr_surft          = l_apply_diag .AND. sf(508,8)
+  sf_diag%l_snow_sa_lyr_surft             = l_apply_diag .AND. sf(509,8)
+  sf_diag%l_snow_thick_lyr_surft          = l_apply_diag .AND. sf(510,8)
+  sf_diag%l_snow_cover_surft              = l_apply_diag .AND. sf(511,8)
+  sf_diag%l_snow_enthl_0_surft            = l_apply_diag .AND. sf(512,8)
+  sf_diag%l_surf_snow_t_htf_flux          = l_apply_diag .AND. sf(513,8)
+
 
 CASE (mt_single_column)
   sf_diag%l_z0h_eff_gb = .TRUE.
@@ -902,6 +918,87 @@ ELSE
   ALLOCATE( sf_diag%lh_ssi(1,1))
 END IF
 
+! --------------------------------------------------------------------
+! Extrs snow diagnostics.
+! --------------------------------------------------------------------
+IF (sf_diag%l_snow_mass_grnd_surft ) THEN
+  ALLOCATE(sf_diag%snow_mass_grnd_surft(land_points,ntiles))
+ELSE
+  ALLOCATE(sf_diag%snow_mass_grnd_surft(1,1))
+END IF
+
+IF (sf_diag%l_snow_frzmass_grnd_surft ) THEN
+  ALLOCATE(sf_diag%snow_frzmass_grnd_surft(land_points,ntiles))
+ELSE
+  ALLOCATE(sf_diag%snow_frzmass_grnd_surft(1,1))
+END IF
+
+IF (sf_diag%l_snow_liqmass_grnd_surft ) THEN
+  ALLOCATE(sf_diag%snow_liqmass_grnd_surft(land_points,ntiles))
+ELSE
+  ALLOCATE(sf_diag%snow_liqmass_grnd_surft(1,1))
+END IF
+
+IF (sf_diag%l_snow_enthl_grnd_surft ) THEN
+  ALLOCATE(sf_diag%snow_enthl_grnd_surft(land_points,ntiles))
+ELSE
+  ALLOCATE(sf_diag%snow_enthl_grnd_surft(1,1))
+END IF
+
+IF (sf_diag%l_snow_sa_grnd_surft ) THEN
+  ALLOCATE(sf_diag%snow_sa_grnd_surft(land_points,ntiles))
+ELSE
+  ALLOCATE(sf_diag%snow_sa_grnd_surft(1,1))
+END IF
+
+IF (sf_diag%l_snow_mass_lyr_surft ) THEN
+  ALLOCATE(sf_diag%snow_mass_lyr_surft(land_points,ntiles,nsmax))
+ELSE
+  ALLOCATE(sf_diag%snow_mass_lyr_surft(1,1,1))
+END IF
+
+IF (sf_diag%l_snow_frzmass_lyr_surft ) THEN
+  ALLOCATE(sf_diag%snow_frzmass_lyr_surft(land_points,ntiles,nsmax))
+ELSE
+  ALLOCATE(sf_diag%snow_frzmass_lyr_surft(1,1,1))
+END IF
+
+IF (sf_diag%l_snow_liqmass_lyr_surft ) THEN
+  ALLOCATE(sf_diag%snow_liqmass_lyr_surft(land_points,ntiles,nsmax))
+ELSE
+  ALLOCATE(sf_diag%snow_liqmass_lyr_surft(1,1,1))
+END IF
+
+IF (sf_diag%l_snow_enthl_lyr_surft ) THEN
+  ALLOCATE(sf_diag%snow_enthl_lyr_surft(land_points,ntiles,nsmax))
+ELSE
+  ALLOCATE(sf_diag%snow_enthl_lyr_surft(1,1,1))
+END IF
+
+IF (sf_diag%l_snow_sa_lyr_surft ) THEN
+  ALLOCATE(sf_diag%snow_sa_lyr_surft(land_points,ntiles,nsmax))
+ELSE
+  ALLOCATE(sf_diag%snow_sa_lyr_surft(1,1,1))
+END IF
+
+IF (sf_diag%l_snow_cover_surft ) THEN
+  ALLOCATE(sf_diag%snow_cover_surft(land_points,ntiles))
+ELSE
+  ALLOCATE(sf_diag%snow_cover_surft(1,1))
+END IF
+
+IF (sf_diag%l_snow_enthl_0_surft ) THEN
+  ALLOCATE(sf_diag%snow_enthl_0_surft(land_points,ntiles))
+ELSE
+  ALLOCATE(sf_diag%snow_enthl_0_surft(1,1))
+END IF
+
+IF (sf_diag%l_surf_snow_t_htf_flux ) THEN
+  ALLOCATE(sf_diag%snow_surf_snow_t_htf_flux(land_points,ntiles))
+ELSE
+  ALLOCATE(sf_diag%snow_surf_snow_t_htf_flux(1,1))
+END IF
+
 IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
 RETURN
 
@@ -939,6 +1036,21 @@ DEALLOCATE(sf_diag%sice_mlt_htf)
 DEALLOCATE(sf_diag%latent_heat)
 DEALLOCATE(sf_diag%v10m)
 DEALLOCATE(sf_diag%u10m)
+
+DEALLOCATE(sf_diag%snow_mass_grnd_surft)
+DEALLOCATE(sf_diag%snow_frzmass_grnd_surft)
+DEALLOCATE(sf_diag%snow_liqmass_grnd_surft)
+DEALLOCATE(sf_diag%snow_enthl_grnd_surft)
+DEALLOCATE(sf_diag%snow_sa_grnd_surft)
+DEALLOCATE(sf_diag%snow_mass_lyr_surft)
+DEALLOCATE(sf_diag%snow_frzmass_lyr_surft)
+DEALLOCATE(sf_diag%snow_liqmass_lyr_surft)
+DEALLOCATE(sf_diag%snow_enthl_lyr_surft)
+DEALLOCATE(sf_diag%snow_sa_lyr_surft)
+DEALLOCATE(sf_diag%snow_thick_lyr_surft)
+DEALLOCATE(sf_diag%snow_cover_surft)
+DEALLOCATE(sf_diag%snow_enthl_0_surft)
+DEALLOCATE(sf_diag%surf_snow_t_htf_flux)
 
 RETURN
 
