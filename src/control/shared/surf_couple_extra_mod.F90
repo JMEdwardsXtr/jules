@@ -233,7 +233,7 @@ USE wtrac_correct_jls_mod,    ONLY: wtrac_correct_sno, wtrac_correct_hyd,      &
 
 USE sf_diags_mod,             ONLY: sf_diag
 
-USE hyd_diags_mod,            ONLY: hyd_diag
+USE hyd_diags_mod,            ONLY: hyd_diag, alloc_hyd, dealloc_hyd
 
 USE timestep_mod,             ONLY: timestep
 
@@ -721,7 +721,7 @@ CASE ( jules )
                 fluxes%hf_snow_melt_gb,snow_mass_gb,progs%rho_snow_surft,      &
                 fluxes%snomlt_sub_htf_gb, fluxes%snow_melt_gb,                 &
                 fluxes%snow_soil_htf,surf_ht_flux_ld,                          &
-                sf_diag, dhf_surf_minus_soil, wtrac_ex%snow_melt, hyd_diag     &
+                sf_diag, hyd_diag, dhf_surf_minus_soil, wtrac_ex%snow_melt,    &
                 wtrac_ex%lake_snow_melt,                                       &
                 ! New Arguments to replace USE statements
                 ! jules_internal
@@ -1383,6 +1383,8 @@ CASE ( jules )
     END IF
 
   END IF
+
+  CALL dealloc_hyd(hyd_diag)
 #endif
 
   ! Deallocate water tracer working arrays
@@ -1421,7 +1423,6 @@ CASE DEFAULT
 
 END SELECT
 
-CALL dealloc_hyd(hyd_diag)
 
 IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
 RETURN

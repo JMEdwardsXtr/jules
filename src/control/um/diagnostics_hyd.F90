@@ -35,7 +35,7 @@ SUBROUTINE diagnostics_hyd(                                                    &
               fch4_wetl_resps,                                                 &
               fexp, gamtot, ti_mean, ti_sig,                                   &
               fsat, fwetl, zw, sthzw,                                          &
-              timestep, stashwork, sf_diag, hyd_diag                           &
+              timestep, stashwork, sf_diag, hyd_diag,                          &
               !TYPES containing field data
               fire_vars,progs)
 
