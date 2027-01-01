@@ -33,7 +33,7 @@ SUBROUTINE snow ( land_pts, timestep, stf_hf_snow_melt, nsurft, n_wtrac_jls,   &
                   sliq_wtrac,                                                  &
                   ds, hf_snow_melt, lying_snow,                                &
                   rho_snow, snomlt_sub_htf, snow_melt,                         &
-                  snow_soil_htf,  surf_ht_flux_ld,  sf_diag,                   &
+                  snow_soil_htf, surf_ht_flux_ld, sf_diag, hyd_diag,           &
                   dhf_surf_minus_soil, snow_melt_wtrac,                        &
                   lake_snow_melt_wtrac,                                        &
                   ! New Arguments to replace USE statements
@@ -90,6 +90,7 @@ USE jules_surface_types_mod, ONLY: lake, ntype
 USE jules_radiation_mod, ONLY: l_snow_albedo, l_embedded_snow
 
 USE sf_diags_mod, ONLY: strnewsfdiag
+USE hyd_diags_mod, ONLY: strnewhyddiag
 
 USE ancil_info, ONLY: nsoilt
 
@@ -177,6 +178,7 @@ REAL(KIND=real_jlslsm), INTENT(IN) ::                                          &
 ! Array arguments with intent(inout)
 !-----------------------------------------------------------------------------
 TYPE (strnewsfdiag), INTENT(IN OUT) :: sf_diag
+TYPE (strnewhyddiag), INTENT(IN OUT) :: hyd_diag
 
 INTEGER, INTENT(IN OUT) ::                                                     &
   nsnow(land_pts,nsurft)   ! Number of snow layers.
@@ -456,38 +458,38 @@ END IF
 ! ---------------------------------------------------------------------------
 ! Initialization of bulk diagnostics
 ! ---------------------------------------------------------------------------
-IF ( sf_diag%l_snow_mass_grnd_surft)                                          &
-   sf_diag%snow_mass_grnd_surft(:, :)    = 0.0
-IF ( sf_diag%l_snow_frzmass_grnd_surft)                                       &
-   sf_diag%snow_frzmass_grnd_surft(:, :) = 0.0
-IF ( sf_diag%l_snow_liqmass_grnd_surft)                                       &
-   sf_diag%snow_liqmass_grnd_surft(:, :) = 0.0
-IF ( sf_diag%l_snow_enthl_grnd_surft)                                         &
-   sf_diag%snow_enthl_grnd_surft(:, :)   = 0.0
-IF ( sf_diag%l_snow_sa_grnd_surft)                                            &
-   sf_diag%snow_sa_grnd_surft(:, :)      = 0.0
-IF ( sf_diag%l_snow_cover_surft)                                              &
-   sf_diag%snow_cover_surft(:, :)        = 0.0
-IF ( sf_diag%l_snow_enthl_0_surft)                                            &
-   sf_diag%snow_enthl_0_surft(:, :)      = 0.0
-IF ( sf_diag%l_surf_snow_t_htf_flux)                                          &
-   sf_diag%surf_snow_t_htf_flux(:, :)    = 0.0
+IF ( hyd_diag%l_snow_mass_grnd_surft)                                          &
+   hyd_diag%snow_mass_grnd_surft(:, :)    = 0.0
+IF ( hyd_diag%l_snow_frzmass_grnd_surft)                                       &
+   hyd_diag%snow_frzmass_grnd_surft(:, :) = 0.0
+IF ( hyd_diag%l_snow_liqmass_grnd_surft)                                       &
+   hyd_diag%snow_liqmass_grnd_surft(:, :) = 0.0
+IF ( hyd_diag%l_snow_enthl_grnd_surft)                                         &
+   hyd_diag%snow_enthl_grnd_surft(:, :)   = 0.0
+IF ( hyd_diag%l_snow_sa_grnd_surft)                                            &
+   hyd_diag%snow_sa_grnd_surft(:, :)      = 0.0
+IF ( hyd_diag%l_snow_cover_surft)                                              &
+   hyd_diag%snow_cover_surft(:, :)        = 0.0
+IF ( hyd_diag%l_snow_enthl_0_surft)                                            &
+   hyd_diag%snow_enthl_0_surft(:, :)      = 0.0
+IF ( hyd_diag%l_surf_snow_t_htf_flux)                                          &
+   hyd_diag%surf_snow_t_htf_flux(:, :)    = 0.0
 
 ! ---------------------------------------------------------------------------
 ! Initialization of layered snow diagnostics
 ! ---------------------------------------------------------------------------
-IF ( sf_diag%l_snow_mass_lyr_surft)                                           &
-   sf_diag%snow_mass_lyr_surft(:, :, :)    = 0.0
-IF ( sf_diag%l_snow_frzmass_lyr_surft)                                        &
-   sf_diag%snow_frzmass_lyr_surft(:, :, :) = 0.0
-IF ( sf_diag%l_snow_liqmass_lyr_surft)                                        &
-   sf_diag%snow_liqmass_lyr_surft(:, :, :) = 0.0
-IF ( sf_diag%l_snow_enthl_lyr_surft)                                          &
-   sf_diag%snow_enthl_lyr_surft(:, :, :)   = 0.0
-IF ( sf_diag%l_snow_sa_lyr_surft)                                             &
-   sf_diag%snow_sa_lyr_surft(:, :, :)      = 0.0
-IF ( sf_diag%l_snow_thick_lyr_surft)                                          &
-   sf_diag%snow_thick_lyr_surft(:, :, :)   = 0.0
+IF ( hyd_diag%l_snow_mass_lyr_surft)                                           &
+   hyd_diag%snow_mass_lyr_surft(:, :, :)    = 0.0
+IF ( hyd_diag%l_snow_frzmass_lyr_surft)                                        &
+   hyd_diag%snow_frzmass_lyr_surft(:, :, :) = 0.0
+IF ( hyd_diag%l_snow_liqmass_lyr_surft)                                        &
+   hyd_diag%snow_liqmass_lyr_surft(:, :, :) = 0.0
+IF ( hyd_diag%l_snow_enthl_lyr_surft)                                          &
+   hyd_diag%snow_enthl_lyr_surft(:, :, :)   = 0.0
+IF ( hyd_diag%l_snow_sa_lyr_surft)                                             &
+   hyd_diag%snow_sa_lyr_surft(:, :, :)      = 0.0
+IF ( hyd_diag%l_snow_thick_lyr_surft)                                          &
+   hyd_diag%snow_thick_lyr_surft(:, :, :)   = 0.0
 
 !$OMP PARALLEL                                                                 &
 !$OMP DEFAULT(NONE)                                                            &
@@ -1260,52 +1262,52 @@ END IF
 !-----------------------------------------------------------------------------
 ! Set snow bulk snow diagnostics
 !-----------------------------------------------------------------------------
-IF ( sf_diag%l_snow_mass_grnd_surft ) THEN
+IF ( hyd_diag%l_snow_mass_grnd_surft ) THEN
   DO n = 1,nsurft
     IF ( cansnowtile(n) ) THEN
-      sf_diag%snow_mass_grnd_surft(:, n) = snow_grnd(:, n)
+      hyd_diag%snow_mass_grnd_surft(:, n) = snow_grnd(:, n)
     ELSE
-      sf_diag%snow_mass_grnd_surft(:, n) = snow_surft(:, n)
+      hyd_diag%snow_mass_grnd_surft(:, n) = snow_surft(:, n)
     END IF
   END DO
 END IF
 
-IF ( sf_diag%l_snow_frzmass_grnd_surft ) THEN
+IF ( hyd_diag%l_snow_frzmass_grnd_surft ) THEN
   DO n = 1,nsurft
     DO i = 1, land_pts
       IF ( nsnow(i, n) > 0 ) THEN
-        sf_diag%snow_frzmass_grnd_surft(i, n) = SUM(sice(i, n, 1: nsnow(i,n)))
+        hyd_diag%snow_frzmass_grnd_surft(i, n) = SUM(sice(i, n, 1: nsnow(i,n)))
       ELSE
         !     The zero-layer scheme does not allow water in the snow pack.
         IF ( cansnowtile(n) ) THEN
-          sf_diag%snow_frzmass_grnd_surft(i, n) = snow_grnd(i, n)
+          hyd_diag%snow_frzmass_grnd_surft(i, n) = snow_grnd(i, n)
         ELSE
-          sf_diag%snow_frzmass_grnd_surft(i, n) = snow_surft(i, n)
+          hyd_diag%snow_frzmass_grnd_surft(i, n) = snow_surft(i, n)
         END IF
       END IF
     END DO
   END DO
 END IF
 
-IF ( sf_diag%l_snow_liqmass_grnd_surft ) THEN
+IF ( hyd_diag%l_snow_liqmass_grnd_surft ) THEN
   DO n = 1, nsurft
     DO i = 1, land_pts
       IF ( nsnow(i, n) > 0 ) THEN
-        sf_diag%snow_liqmass_grnd_surft(i, n) = SUM(sliq(i, n, 1: nsnow(i,n)))
+        hyd_diag%snow_liqmass_grnd_surft(i, n) = SUM(sliq(i, n, 1: nsnow(i,n)))
       ELSE
-        sf_diag%snow_liqmass_grnd_surft(i, n) = snow_grnd(i, n)
+        hyd_diag%snow_liqmass_grnd_surft(i, n) = snow_grnd(i, n)
       END IF
     END DO
   END DO
 END IF
 
-IF ( sf_diag%l_snow_enthl_grnd_surft ) THEN
+IF ( hyd_diag%l_snow_enthl_grnd_surft ) THEN
   DO n = 1, nsurft
     DO i = 1, land_pts
       IF ( nsnow(i, n) > 0 ) THEN
         DO ns = 1, nsnow(i,n)
-          sf_diag%snow_enthl_grnd_surft(i, n) =                               &
-            sf_diag%snow_enthl_grnd_surft(i, n) +                             &
+          hyd_diag%snow_enthl_grnd_surft(i, n) =                              &
+            hyd_diag%snow_enthl_grnd_surft(i, n) +                            &
               sice(i, n, ns) * hcapi * tsnow(i, n, ns) +                      &
               sliq(i, n, ns) *                                                &
               ( hcapi * tm + lf + hcapw * (tsnow(i, n, ns) - tm) )
@@ -1315,10 +1317,10 @@ IF ( sf_diag%l_snow_enthl_grnd_surft ) THEN
         !     set the appropriate soil tile.
         m = MIN(n, nsoilt)
         IF ( cansnowtile(n) ) THEN
-          sf_diag%snow_enthl_grnd_surft(i, n) = snow_grnd(i, n) * hcapi *     &
+          hyd_diag%snow_enthl_grnd_surft(i, n) = snow_grnd(i, n) * hcapi *    &
             t_soil1_soilt(i, m)
         ELSE
-          sf_diag%snow_enthl_grnd_surft(i, n) = snow_surft(i, n) * hcapi *    &
+          hyd_diag%snow_enthl_grnd_surft(i, n) = snow_surft(i, n) * hcapi *   &
             t_soil1_soilt(i, m)
         END IF
       END IF
@@ -1326,22 +1328,22 @@ IF ( sf_diag%l_snow_enthl_grnd_surft ) THEN
   END DO
 END IF
 
-IF ( sf_diag%l_snow_sa_grnd_surft ) THEN
+IF ( hyd_diag%l_snow_sa_grnd_surft ) THEN
   DO n = 1, nsurft
     DO i = 1, land_pts
       IF ( nsnow(i, n) > 0 ) THEN
         DO ns = 1, nsnow(i,n)
-          sf_diag%snow_sa_grnd_surft(i, n) =                                  &
-            sf_diag%snow_sa_grnd_surft(i, n) +                                &
+          hyd_diag%snow_sa_grnd_surft(i, n) =                                 &
+            hyd_diag%snow_sa_grnd_surft(i, n) +                               &
               3.0 * sice(i, n, ns) / (rho_ice * 1.0e-6 * rgrainl(i, n, ns))
         END DO
       ELSE
         !     Use the superficial grain size.
         IF ( cansnowtile(n) ) THEN
-          sf_diag%snow_sa_grnd_surft(i, n) = 3.0 * snow_grnd(i, n) /          &
+          hyd_diag%snow_sa_grnd_surft(i, n) = 3.0 * snow_grnd(i, n) /         &
             (rho_ice * 1.0e-6 * rgrain(i, n))
         ELSE
-          sf_diag%snow_sa_grnd_surft(i, n) = 3.0 * snow_surft(i, n) /         &
+          hyd_diag%snow_sa_grnd_surft(i, n) = 3.0 * snow_surft(i, n) /        &
             (rho_ice * 1.0e-6 * rgrain(i, n))
         END IF
       END IF
@@ -1349,20 +1351,20 @@ IF ( sf_diag%l_snow_sa_grnd_surft ) THEN
   END DO
 END IF
 
-IF ( sf_diag%l_snow_cover_surft ) THEN
+IF ( hyd_diag%l_snow_cover_surft ) THEN
   DO n = 1, nsurft
     DO i = 1, land_pts
-      sf_diag%snow_cover_surft(i, n) = 0.0
+      hyd_diag%snow_cover_surft(i, n) = 0.0
       IF ( cansnowtile(n) ) THEN
-        IF ( snow_grnd(i, n) > 0.0 ) sf_diag%snow_cover_surft(i, n) = 1.0
+        IF ( snow_grnd(i, n) > 0.0 ) hyd_diag%snow_cover_surft(i, n) = 1.0
       ELSE
-        IF ( snow_surft(i, n) > 0.0 ) sf_diag%snow_cover_surft(i, n) = 1.0
+        IF ( snow_surft(i, n) > 0.0 ) hyd_diag%snow_cover_surft(i, n) = 1.0
       END IF
     END DO
   END DO
 END IF
 
-IF ( sf_diag%l_snow_enthl_0_surft ) THEN
+IF ( hyd_diag%l_snow_enthl_0_surft ) THEN
   DO n = 1, nsurft
     DO i = 1, land_pts
       IF ( nsnow(i, n) == 0 ) THEN
@@ -1370,10 +1372,10 @@ IF ( sf_diag%l_snow_enthl_0_surft ) THEN
         !     set the appropriate soil tile.
         m = MIN(n, nsoilt)
         IF ( cansnowtile(n) ) THEN
-          sf_diag%snow_enthl_0_surft(i, n) = snow_grnd(i, n) * hcapi *        &
+          hyd_diag%snow_enthl_0_surft(i, n) = snow_grnd(i, n) * hcapi *       &
             t_soil1_soilt(i, m)
         ELSE
-          sf_diag%snow_enthl_0_surft(i, n) = snow_surft(i, n) * hcapi *       &
+          hyd_diag%snow_enthl_0_surft(i, n) = snow_surft(i, n) * hcapi *      &
             t_soil1_soilt(i, m)
         END IF
       END IF
@@ -1381,11 +1383,11 @@ IF ( sf_diag%l_snow_enthl_0_surft ) THEN
   END DO
 END IF
 
-IF ( sf_diag%l_surf_snow_t_htf_flux ) THEN
+IF ( hyd_diag%l_surf_snow_t_htf_flux ) THEN
   DO n = 1, nsurft
     DO j = 1,surft_pts(n)
       i = surft_index(j,n)
-      sf_diag%surf_snow_t_htf_flux(i, n) = surf_htf_surft(i,n)
+      hyd_diag%surf_snow_t_htf_flux(i, n) = surf_htf_surft(i,n)
     END DO
   END DO
 END IF
@@ -1395,66 +1397,66 @@ END IF
 ! Set layered snow diagnostics
 ! N.B. We include contributions from the zero-layer scheme in the top layer.
 !-----------------------------------------------------------------------------
-IF ( sf_diag%l_snow_mass_lyr_surft ) THEN
+IF ( hyd_diag%l_snow_mass_lyr_surft ) THEN
   DO n = 1,nsurft
     DO i = 1, land_pts
       ns = nsnow(i,n)
-      sf_diag%snow_mass_lyr_surft(i, n, 1:ns) =                               &
+      hyd_diag%snow_mass_lyr_surft(i, n, 1:ns) =                              &
         sice(i, n, 1:ns) + sliq(i, n, 1:ns)
       IF (ns == 0) THEN
         IF ( cansnowtile(n) ) THEN
-          sf_diag%snow_mass_lyr_surft(i, n, 1) = snow_grnd(i, n)
+          hyd_diag%snow_mass_lyr_surft(i, n, 1) = snow_grnd(i, n)
         ELSE
-          sf_diag%snow_mass_lyr_surft(i, n, 1) = snow_surft(i, n)
+          hyd_diag%snow_mass_lyr_surft(i, n, 1) = snow_surft(i, n)
         END IF
       END IF
     END DO
   END DO
 END IF
 
-IF ( sf_diag%l_snow_frzmass_lyr_surft ) THEN
+IF ( hyd_diag%l_snow_frzmass_lyr_surft ) THEN
   DO n = 1,nsurft
     DO i = 1, land_pts
       ns = nsnow(i,n)
-      sf_diag%snow_frzmass_lyr_surft(i, n, 1:ns) = sice(i, n, 1:ns)
+      hyd_diag%snow_frzmass_lyr_surft(i, n, 1:ns) = sice(i, n, 1:ns)
       IF (ns == 0) THEN
         IF ( cansnowtile(n) ) THEN
-          sf_diag%snow_frzmass_lyr_surft(i, n, 1) = snow_grnd(i, n)
+          hyd_diag%snow_frzmass_lyr_surft(i, n, 1) = snow_grnd(i, n)
         ELSE
-          sf_diag%snow_frzmass_lyr_surft(i, n, 1) = snow_surft(i, n)
+          hyd_diag%snow_frzmass_lyr_surft(i, n, 1) = snow_surft(i, n)
         END IF
       END IF
     END DO
   END DO
 END IF
 
-IF ( sf_diag%l_snow_liqmass_lyr_surft ) THEN
+IF ( hyd_diag%l_snow_liqmass_lyr_surft ) THEN
   DO n = 1,nsurft
     DO i = 1, land_pts
       ns = nsnow(i,n)
-      sf_diag%snow_liqmass_lyr_surft(i, n, 1:ns) = sliq(i, n, 1:ns)
+      hyd_diag%snow_liqmass_lyr_surft(i, n, 1:ns) = sliq(i, n, 1:ns)
 !     There is no contribution if ns == 0 as the zero-layer scheme
 !     does not treat liquid water in the snow pack.
     END DO
   END DO
 END IF
 
-IF ( sf_diag%l_snow_enthl_lyr_surft ) THEN
+IF ( hyd_diag%l_snow_enthl_lyr_surft ) THEN
   DO n = 1,nsurft
     !   Set the soil tile
     m = MIN(n, nsoilt)
     DO i = 1, land_pts
       ns = nsnow(i,n)
-      sf_diag%snow_enthl_lyr_surft(i, n, 1:ns) =                              &
+      hyd_diag%snow_enthl_lyr_surft(i, n, 1:ns) =                             &
         sice(i, n, 1:ns) * hcapi * tsnow(i, n, 1:ns) +                        &
         sliq(i, n, 1:ns) *                                                    &
           ( hcapi * tm + lf + hcapw * (tsnow(i, n, 1:ns) - tm) )
       IF (ns == 0) THEN
         IF ( cansnowtile(n) ) THEN
-          sf_diag%snow_enthl_lyr_surft(i, n, 1) = snow_grnd(i, n) *           &
+          hyd_diag%snow_enthl_lyr_surft(i, n, 1) = snow_grnd(i, n) *          &
             hcapi * t_soil1_soilt(i, m)
         ELSE
-          sf_diag%snow_enthl_lyr_surft(i, n, 1) = snow_surft(i, n) *          &
+          hyd_diag%snow_enthl_lyr_surft(i, n, 1) = snow_surft(i, n) *         &
             hcapi * t_soil1_soilt(i, m)
         END IF
       END IF
@@ -1462,18 +1464,18 @@ IF ( sf_diag%l_snow_enthl_lyr_surft ) THEN
   END DO
 END IF
 
-IF ( sf_diag%l_snow_sa_lyr_surft ) THEN
+IF ( hyd_diag%l_snow_sa_lyr_surft ) THEN
   DO n = 1,nsurft
     DO i = 1, land_pts
       ns = nsnow(i,n)
-      sf_diag%snow_sa_lyr_surft(i, n, 1:ns) =                                 &
+      hyd_diag%snow_sa_lyr_surft(i, n, 1:ns) =                                &
         3.0 * sice(i, n, 1:ns) / (rho_ice * 1.0e-6 * rgrainl(i, n, 1:ns))
       IF (ns == 0) THEN
         IF ( cansnowtile(n) ) THEN
-          sf_diag%snow_sa_lyr_surft(i, n, 1) = 3.0 * snow_grnd(i, n) /        &
+          hyd_diag%snow_sa_lyr_surft(i, n, 1) = 3.0 * snow_grnd(i, n) /       &
             (rho_ice * 1.0e-6 * rgrain(i, n))
         ELSE
-          sf_diag%snow_sa_lyr_surft(i, n, 1) = 3.0 * snow_surft(i, n) /       &
+          hyd_diag%snow_sa_lyr_surft(i, n, 1) = 3.0 * snow_surft(i, n) /      &
             (rho_ice * 1.0e-6 * rgrain(i, n))
         END IF
       END IF
@@ -1481,13 +1483,13 @@ IF ( sf_diag%l_snow_sa_lyr_surft ) THEN
   END DO
 END IF
 
-IF ( sf_diag%l_snow_thick_lyr_surft ) THEN
+IF ( hyd_diag%l_snow_thick_lyr_surft ) THEN
   DO n = 1,nsurft
     DO i = 1, land_pts
       ns = nsnow(i,n)
-      sf_diag%snow_thick_lyr_surft(i, n, 1:ns) = ds(i, n, 1:ns)
+      hyd_diag%snow_thick_lyr_surft(i, n, 1:ns) = ds(i, n, 1:ns)
       IF (ns == 0) THEN
-        sf_diag%snow_thick_lyr_surft(i, n, 1) = snowdepth(i, n)
+        hyd_diag%snow_thick_lyr_surft(i, n, 1) = snowdepth(i, n)
       END IF
     END DO
   END DO

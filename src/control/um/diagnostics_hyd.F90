@@ -35,7 +35,7 @@ SUBROUTINE diagnostics_hyd(                                                    &
               fch4_wetl_resps,                                                 &
               fexp, gamtot, ti_mean, ti_sig,                                   &
               fsat, fwetl, zw, sthzw,                                          &
-              timestep, stashwork, sf_diag,                                    &
+              timestep, stashwork, sf_diag, hyd_diag                           &
               !TYPES containing field data
               fire_vars,progs)
 
@@ -124,6 +124,8 @@ USE stash_array_mod, ONLY:                                                     &
     num_stash_pseudo, stash_levels, num_stash_levels, si_last
 
 USE sf_diags_mod, ONLY: strnewsfdiag
+
+USE hyd_diags_mod, ONLY: strnewhyddiag
 
 USE missing_data_mod, ONLY: rmdi
 
@@ -264,6 +266,8 @@ LOGICAL ::                                                                     &
 ,list(dsm_levels)   ! level list for soil levels
 
 TYPE (strnewsfdiag) :: sf_diag ! contains snow diagnostic arrays
+
+TYPE (strnewhyddiag) :: hyd_diag ! contains snow diagnostic arrays
 
 !JULES TYPEs
 TYPE(fire_vars_type), INTENT(IN OUT) :: fire_vars
@@ -704,7 +708,7 @@ IF (sf(500,8)) THEN
       pslevel_out = pslevel_out + 1
       CALL expand_from_mask (                                                 &
           stashwork(si(500,8,im_index) + (pslevel_out-1) * npoints_ij),       &
-          sf_diag%snow_mass_grnd_surft(:,pslevel),                            &
+          hyd_diag%snow_mass_grnd_surft(:,pslevel),                           &
           land_sea_mask, npoints_ij, land_points_expand)
     END IF
   END DO
@@ -723,7 +727,7 @@ IF (sf(501,8)) THEN
       pslevel_out = pslevel_out + 1
       CALL expand_from_mask (                                                 &
           stashwork(si(501,8,im_index) + (pslevel_out-1) * npoints_ij),       &
-          sf_diag%snow_frzmass_grnd_surft(:,pslevel),                         &
+          hyd_diag%snow_frzmass_grnd_surft(:,pslevel),                        &
           land_sea_mask, npoints_ij, land_points_expand)
     END IF
   END DO
@@ -742,7 +746,7 @@ IF (sf(502,8)) THEN
       pslevel_out = pslevel_out + 1
       CALL expand_from_mask (                                                 &
           stashwork(si(502,8,im_index) + (pslevel_out-1) * npoints_ij),       &
-          sf_diag%snow_liqmass_grnd_surft(:,pslevel),                         &
+          hyd_diag%snow_liqmass_grnd_surft(:,pslevel),                        &
           land_sea_mask, npoints_ij, land_points_expand)
     END IF
   END DO
@@ -761,7 +765,7 @@ IF (sf(503,8)) THEN
       pslevel_out = pslevel_out + 1
       CALL expand_from_mask (                                                 &
           stashwork(si(503,8,im_index) + (pslevel_out-1) * npoints_ij),       &
-          sf_diag%snow_enthl_grnd_surft(:,pslevel),                           &
+          hyd_diag%snow_enthl_grnd_surft(:,pslevel),                          &
           land_sea_mask, npoints_ij, land_points_expand)
     END IF
   END DO
@@ -780,7 +784,7 @@ IF (sf(504,8)) THEN
       pslevel_out = pslevel_out + 1
       CALL expand_from_mask (                                                 &
           stashwork(si(504,8,im_index) + (pslevel_out-1) * npoints_ij),       &
-          sf_diag%snow_sa_grnd_surft(:,pslevel),                              &
+          hyd_diag%snow_sa_grnd_surft(:,pslevel),                             &
           land_sea_mask, npoints_ij, land_points_expand)
     END IF
   END DO
@@ -804,7 +808,7 @@ IF (sf(505,8)) THEN
         pslevel_out = pslevel_out + 1
         CALL expand_from_mask (                                               &
             stashwork(si(505,8,im_index) + (pslevel_out-1) * npoints_ij),     &
-            sf_diag%snow_mass_lyr_surft(:,j,ns),                              &
+            hyd_diag%snow_mass_lyr_surft(:,j,ns),                             &
             land_sea_mask, npoints_ij, land_points_expand)
       END IF
     END DO
@@ -826,7 +830,7 @@ IF (sf(506,8)) THEN
         pslevel_out = pslevel_out + 1
         CALL expand_from_mask (                                               &
             stashwork(si(506,8,im_index) + (pslevel_out-1) * npoints_ij),     &
-            sf_diag%snow_frzmass_lyr_surft(:,j,ns),                           &
+            hyd_diag%snow_frzmass_lyr_surft(:,j,ns),                          &
             land_sea_mask, npoints_ij, land_points_expand)
       END IF
     END DO
@@ -848,7 +852,7 @@ IF (sf(507,8)) THEN
         pslevel_out = pslevel_out + 1
         CALL expand_from_mask (                                               &
             stashwork(si(507,8,im_index) + (pslevel_out-1) * npoints_ij),     &
-            sf_diag%snow_liqmass_lyr_surft(:,j,ns),                           &
+            hyd_diag%snow_liqmass_lyr_surft(:,j,ns),                          &
             land_sea_mask, npoints_ij, land_points_expand)
       END IF
     END DO
@@ -870,7 +874,7 @@ IF (sf(508,8)) THEN
         pslevel_out = pslevel_out + 1
         CALL expand_from_mask (                                               &
             stashwork(si(508,8,im_index) + (pslevel_out-1) * npoints_ij),     &
-            sf_diag%snow_enthl_lyr_surft(:,j,ns),                             &
+            hyd_diag%snow_enthl_lyr_surft(:,j,ns),                            &
             land_sea_mask, npoints_ij, land_points_expand)
       END IF
     END DO
@@ -892,7 +896,7 @@ IF (sf(509,8)) THEN
         pslevel_out = pslevel_out + 1
         CALL expand_from_mask (                                               &
             stashwork(si(509,8,im_index) + (pslevel_out-1) * npoints_ij),     &
-            sf_diag%snow_sa_lyr_surft(:,j,ns),                                &
+            hyd_diag%snow_sa_lyr_surft(:,j,ns),                               &
             land_sea_mask, npoints_ij, land_points_expand)
       END IF
     END DO
@@ -913,7 +917,7 @@ IF (sf(510,8)) THEN
         pslevel_out = pslevel_out + 1
         CALL expand_from_mask (                                               &
             stashwork(si(510,8,im_index) + (pslevel_out-1) * npoints_ij),     &
-            sf_diag%snow_thick_lyr_surft(:,j,ns),                             &
+            hyd_diag%snow_thick_lyr_surft(:,j,ns),                            &
             land_sea_mask, npoints_ij, land_points_expand)
       END IF
     END DO
@@ -933,7 +937,7 @@ IF (sf(511,8)) THEN
       pslevel_out = pslevel_out + 1
       CALL expand_from_mask (                                                 &
           stashwork(si(511,8,im_index) + (pslevel_out-1) * npoints_ij),       &
-          sf_diag%snow_cover_surft(:,pslevel),                                &
+          hyd_diag%snow_cover_surft(:,pslevel),                               &
           land_sea_mask, npoints_ij, land_points_expand)
     END IF
   END DO
@@ -949,7 +953,7 @@ IF (sf(512,8)) THEN
       pslevel_out = pslevel_out + 1
       CALL expand_from_mask (                                                 &
           stashwork(si(512,8,im_index) + (pslevel_out-1) * npoints_ij),       &
-          sf_diag%snow_enthl_0_surft(:,pslevel),                              &
+          hyd_diag%snow_enthl_0_surft(:,pslevel),                             &
           land_sea_mask, npoints_ij, land_points_expand)
     END IF
   END DO
@@ -965,7 +969,7 @@ IF (sf(513,8)) THEN
       pslevel_out = pslevel_out + 1
       CALL expand_from_mask (                                                 &
           stashwork(si(513,8,im_index) + (pslevel_out-1) * npoints_ij),       &
-          sf_diag%surf_snow_t_htf_flux(:,pslevel),                            &
+          hyd_diag%surf_snow_t_htf_flux(:,pslevel),                           &
           land_sea_mask, npoints_ij, land_points_expand)
     END IF
   END DO
