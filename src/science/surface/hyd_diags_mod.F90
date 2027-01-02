@@ -198,6 +198,12 @@ ELSE
   ALLOCATE(hyd_diag%snow_sa_lyr_surft(1,1,1))
 END IF
 
+IF (hyd_diag%l_snow_thick_lyr_surft ) THEN
+  ALLOCATE(hyd_diag%snow_thick_lyr_surft(land_pts,ntiles,nsmax))
+ELSE
+  ALLOCATE(hyd_diag%snow_thick_lyr_surft(1,1,1))
+END IF
+
 IF (hyd_diag%l_snow_cover_surft ) THEN
   ALLOCATE(hyd_diag%snow_cover_surft(land_pts,ntiles))
 ELSE
